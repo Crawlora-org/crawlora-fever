@@ -1,0 +1,1835 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "fever.CitiesResponse": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/fever.CityGroup"
+          },
+          "type": "array"
+        },
+        "has_results": {
+          "description": "The upstream's own \"did anything match\" flag.",
+          "example": true,
+          "type": "boolean"
+        },
+        "locale": {
+          "example": "en-US",
+          "type": "string"
+        },
+        "query": {
+          "example": "new york",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.City": {
+      "properties": {
+        "city_code": {
+          "example": "NYC",
+          "type": "string"
+        },
+        "city_id": {
+          "example": 6,
+          "type": "integer"
+        },
+        "city_name": {
+          "example": "New York",
+          "type": "string"
+        },
+        "country_code": {
+          "description": "ISO country code.",
+          "example": "US",
+          "type": "string"
+        },
+        "country_name": {
+          "description": "Country name as the record prints it.",
+          "example": "United States",
+          "type": "string"
+        },
+        "hidden": {
+          "description": "Fever's own hidden flag. Hidden cities are returned; they are still real\ncity codes.",
+          "type": "boolean"
+        },
+        "is_top_city": {
+          "description": "True when the city is one of the fixed top-city rows.",
+          "example": true,
+          "type": "boolean"
+        },
+        "language": {
+          "description": "Content language for the city.",
+          "example": "en",
+          "type": "string"
+        },
+        "latitude": {
+          "description": "City centre. This is the coordinate fever-plans defaults to.",
+          "example": 40.736009,
+          "type": "number"
+        },
+        "location_id": {
+          "description": "The site's own location id, in the source's own shape; omitted when null.",
+          "type": "object"
+        },
+        "longitude": {
+          "example": -73.984188,
+          "type": "number"
+        },
+        "region_abbreviation": {
+          "description": "Region or state abbreviation when the record carries one.",
+          "example": "NY",
+          "type": "string"
+        },
+        "slug": {
+          "description": "URL slug used on feverup.com, e.g. new-york.",
+          "example": "new-york",
+          "type": "string"
+        },
+        "slug_language": {
+          "description": "Language part of the slug, e.g. en.",
+          "example": "en",
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "description": "City thumbnail image URL.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.CityGroup": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/fever.City"
+          },
+          "type": "array"
+        },
+        "count": {
+          "description": "The group's own match count.",
+          "example": 4,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Suggested cities",
+          "type": "string"
+        },
+        "type": {
+          "description": "The upstream's own group type, e.g. \"suggested_cities\".",
+          "example": "suggested_cities",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.FeedPill": {
+      "properties": {
+        "id": {
+          "description": "Pill id to pass as pill_id.",
+          "example": "foodie",
+          "type": "string"
+        },
+        "label": {
+          "description": "Display label as the feed prints it.",
+          "example": "Foodie",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.FeedResponse": {
+      "properties": {
+        "city_code": {
+          "description": "The city code the request asked for.",
+          "example": "NYC",
+          "type": "string"
+        },
+        "pill_id": {
+          "description": "The pill filter that was applied, empty when none was requested.",
+          "example": "foodie",
+          "type": "string"
+        },
+        "pills": {
+          "description": "The feed's complete pill enum. Always the unfiltered set: the upstream\nreturns all pills even when pill_id filters the rows.",
+          "items": {
+            "$ref": "#/definitions/fever.FeedPill"
+          },
+          "type": "array"
+        },
+        "row_count": {
+          "description": "Number of rows returned.",
+          "example": 22,
+          "type": "integer"
+        },
+        "rows": {
+          "description": "The curated rows, in the feed's own order. Each row is a carousel of plans,\nnot a plan list: the rows' items are reached through fever-plans with the\nrow's whatplanfilter_id.",
+          "items": {
+            "$ref": "#/definitions/fever.FeedRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fever.FeedRow": {
+      "properties": {
+        "carousel_type": {
+          "description": "The row's display layout, e.g. cards, top_x, multi_column_plans or\nupcoming_events.",
+          "example": "top_x",
+          "type": "string"
+        },
+        "index": {
+          "description": "The row's position in the feed's own order.",
+          "example": 0,
+          "type": "integer"
+        },
+        "is_multicity": {
+          "description": "True when the row covers several cities rather than just the requested\none. A display hint, not a coverage claim.",
+          "example": false,
+          "type": "boolean"
+        },
+        "subtype": {
+          "description": "Row subtype, e.g. whatplanfilter, happening_soon or upcoming_events.",
+          "example": "whatplanfilter",
+          "type": "string"
+        },
+        "title": {
+          "description": "Row title as the feed prints it, e.g. \"Top 10 in New York\".",
+          "example": "Top 10 in New York",
+          "type": "string"
+        },
+        "whatplanfilter_id": {
+          "description": "The row's Fever category id, when it has one. Pass it to fever-plans as\nwhatplanfilter_id. These are the values fever-filters does not list: Fever\nruns two category id spaces.",
+          "example": "851",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.FilterValue": {
+      "properties": {
+        "category_url": {
+          "description": "Canonical city+category page, present on the what group only.",
+          "type": "string"
+        },
+        "disallow_indexing": {
+          "description": "Fever's own signal that the category should not be indexed. Informational.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "The id to pass upstream. For the what group this is the value\nplans.whatplanfilter_id accepts.",
+          "example": "1040",
+          "type": "string"
+        },
+        "photo": {
+          "description": "Category image URL, present on the what group only.",
+          "type": "string"
+        },
+        "related_filter": {
+          "description": "The filter the site pairs with this one, in the source's own shape.",
+          "type": "object"
+        },
+        "slug": {
+          "description": "URL slug, present on the what group only.",
+          "example": "music-events",
+          "type": "string"
+        },
+        "title": {
+          "description": "Display label as the site prints it.",
+          "example": "Music Events",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.FiltersResponse": {
+      "properties": {
+        "city_code": {
+          "example": "NYC",
+          "type": "string"
+        },
+        "what": {
+          "description": "Categories. Pass a value's id to fever-plans as whatplanfilter_id.",
+          "items": {
+            "$ref": "#/definitions/fever.FilterValue"
+          },
+          "type": "array"
+        },
+        "when": {
+          "description": "Date windows. The ids match the site's own date shortcuts; the search\nendpoint takes epoch-second bounds derived from them, not these ids.",
+          "items": {
+            "$ref": "#/definitions/fever.FilterValue"
+          },
+          "type": "array"
+        },
+        "where": {
+          "description": "Place filters. Measured empty for NYC; kept separate so a city that\npublishes them is passed through unchanged.",
+          "items": {
+            "$ref": "#/definitions/fever.FilterValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PlacePreview": {
+      "properties": {
+        "description": {
+          "description": "The venue's own description, which fever-plan does not carry.",
+          "type": "string"
+        },
+        "images": {
+          "description": "Venue image URLs.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Kaye Playhouse",
+          "type": "string"
+        },
+        "venue_id": {
+          "description": "Fever venue id. The same id space as fever-plans' venue_ids.",
+          "example": 11976,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fever.Plan": {
+      "properties": {
+        "city_code": {
+          "description": "The plan's own city code. Compare it with requested_city_code: the search\nindex widens beyond the requested city on larger pages.",
+          "example": "NYC",
+          "type": "string"
+        },
+        "city_name": {
+          "example": "New York",
+          "type": "string"
+        },
+        "cover_image_url": {
+          "description": "Cover image URL.",
+          "type": "string"
+        },
+        "distance_km": {
+          "description": "Distance from the search centre in kilometres. Fever fills it only when\nsort_type is distance; absent otherwise.",
+          "example": 0.92,
+          "type": "number"
+        },
+        "id": {
+          "example": 178922,
+          "type": "integer"
+        },
+        "location_name": {
+          "description": "Venue name as printed.",
+          "example": "Sony Hall",
+          "type": "string"
+        },
+        "location_type": {
+          "description": "What kind of place the plan happens at, e.g. \"venue\".",
+          "example": "venue",
+          "type": "string"
+        },
+        "name": {
+          "description": "Plan name as the site prints it.",
+          "example": "Candlelight Jazz: Tribute to Frank Sinatra",
+          "type": "string"
+        },
+        "next_available_session_times": {
+          "description": "The next session start times the index advertises, ISO-8601 with offset.\nDates only: this is not an availability or inventory claim.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next_session_label": {
+          "description": "Fever's own relative label for the next session, e.g. \"today\" or\n\"tomorrow\", when the index carries one.",
+          "example": "tomorrow",
+          "type": "string"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fever.PriceInfo"
+            }
+          ],
+          "description": "Advertised price quote. Volatile display information, never a final price."
+        },
+        "rating": {
+          "description": "Average rating as the index reports it.",
+          "example": 4.57,
+          "type": "number"
+        },
+        "rating_count": {
+          "description": "Number of ratings behind Rating.",
+          "example": 208,
+          "type": "integer"
+        },
+        "timezone": {
+          "description": "IANA timezone of the plan's city.",
+          "example": "America/New_York",
+          "type": "string"
+        },
+        "translation_languages": {
+          "description": "Languages the plan is translated into.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "description": "Canonical public page on feverup.com.",
+          "type": "string"
+        },
+        "venue_ids": {
+          "description": "Fever venue ids, for callers that key their own store by venue.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PlanBounds": {
+      "properties": {
+        "ne_lat": {
+          "example": 40.8,
+          "type": "number"
+        },
+        "ne_lng": {
+          "example": -73.93,
+          "type": "number"
+        },
+        "sw_lat": {
+          "example": 40.7,
+          "type": "number"
+        },
+        "sw_lng": {
+          "example": -74.02,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PlanLabel": {
+      "properties": {
+        "background_color": {
+          "example": "#ed0152",
+          "type": "string"
+        },
+        "border_color": {
+          "type": "string"
+        },
+        "text": {
+          "example": "BLACK FRIDAY 30%",
+          "type": "string"
+        },
+        "text_color": {
+          "example": "#ffffff",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PlanPlacesResponse": {
+      "properties": {
+        "count": {
+          "example": 1,
+          "type": "integer"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/fever.PlacePreview"
+          },
+          "type": "array"
+        },
+        "plan_id": {
+          "example": 431445,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PlanResponse": {
+      "properties": {
+        "available_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "base_locale": {
+          "description": "Locale the record is written in, and the locales it is available in.",
+          "example": "en-US",
+          "type": "string"
+        },
+        "cancellation_policy": {
+          "description": "Cancellation and exchange policy in the record's own shape, such as\nhours_before_session and allowed_times.",
+          "type": "object"
+        },
+        "categories": {
+          "description": "Category labels, not ids. The ids are whatplanfilter_id values, which the\ndetail record does not carry.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "description": "The plan's primary category label, e.g. \"concert\".",
+          "example": "concert",
+          "type": "string"
+        },
+        "city_available_locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "city_code": {
+          "example": "NYC",
+          "type": "string"
+        },
+        "city_country_iso_code": {
+          "example": "US",
+          "type": "string"
+        },
+        "city_slug": {
+          "example": "new-york",
+          "type": "string"
+        },
+        "city_slug_lang": {
+          "example": "en",
+          "type": "string"
+        },
+        "city_standard_id": {
+          "type": "integer"
+        },
+        "custom_labels": {
+          "description": "Promotional labels (text and colours) the site shows on the plan.",
+          "type": "object"
+        },
+        "description": {
+          "description": "Full plan description. May be empty for a plan that keeps its copy in the\npage's own modules instead.",
+          "type": "string"
+        },
+        "exchange_policy": {
+          "type": "object"
+        },
+        "first_active_session_date": {
+          "description": "The active window, which can differ from the session window above.",
+          "type": "string"
+        },
+        "first_session_date": {
+          "description": "First and last session dates as the record reports them, ISO-8601 with\noffset. Dates only: never an availability claim.",
+          "type": "string"
+        },
+        "gallery": {
+          "description": "Gallery image URLs.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "gallery_layout": {
+          "type": "string"
+        },
+        "has_multiple_sessions": {
+          "description": "True when the plan runs several sessions rather than one fixed slot.",
+          "type": "boolean"
+        },
+        "has_seasons": {
+          "type": "boolean"
+        },
+        "id": {
+          "example": 431445,
+          "type": "integer"
+        },
+        "immersive": {
+          "description": "Immersive is the plan's own page: its module schema (hero facts, FAQs,\ngalleries) in the record's own shape.",
+          "type": "object"
+        },
+        "immersive_url": {
+          "type": "string"
+        },
+        "is_timeless": {
+          "description": "True when the plan has no fixed session dates.",
+          "type": "boolean"
+        },
+        "is_urgent": {
+          "type": "boolean"
+        },
+        "last_active_session_date": {
+          "type": "string"
+        },
+        "last_session_date": {
+          "type": "string"
+        },
+        "link_out_info": {
+          "description": "LinkOutInfo is the record's link-out block for plans sold elsewhere; null\n(so omitted) on plans sold by Fever.",
+          "type": "object"
+        },
+        "logo_url": {
+          "description": "Brand logo, trailer video and immersive page addresses, when the plan has them.",
+          "type": "string"
+        },
+        "media_gallery": {
+          "description": "Photos and videos of the plan with their roles, in the record's own shape.",
+          "type": "object"
+        },
+        "meta": {
+          "description": "The page's search metadata: title, description and indexing flag.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Plan name as the site prints it.",
+          "example": "Ballet of Lights: Cinderella in a Sparkling Show",
+          "type": "string"
+        },
+        "places": {
+          "description": "Every place the plan happens at, in the record's own order.",
+          "items": {
+            "$ref": "#/definitions/fever.Venue"
+          },
+          "type": "array"
+        },
+        "plan_metadata": {
+          "description": "Descriptive metadata the plan publishes (for a concert: composer,\nensemble, instrumentation, setlist), in the record's own shape.",
+          "type": "object"
+        },
+        "presentation_settings": {
+          "description": "Page layout and display settings, in the record's own shape.",
+          "type": "object"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fever.PriceInfo"
+            }
+          ],
+          "description": "Advertised price quote. Volatile display information, never a final price."
+        },
+        "rating": {
+          "description": "Average rating as the record reports it.",
+          "example": 3.87,
+          "type": "number"
+        },
+        "rating_count": {
+          "description": "Number of ratings behind Rating.",
+          "example": 165,
+          "type": "integer"
+        },
+        "season_pass_plan_id": {
+          "description": "Season pass plan id for a season plan, and whether the plan has seasons.",
+          "type": "integer"
+        },
+        "taxonomy_term_ids": {
+          "description": "Taxonomy term ids the plan is filed under.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "timeless_validity_message": {
+          "description": "The plan's own validity text for a timeless plan.",
+          "type": "string"
+        },
+        "translation_languages": {
+          "description": "Languages the plan is translated into (language part, e.g. \"de\").",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "The record's own plan type, e.g. \"standard\".",
+          "example": "standard",
+          "type": "string"
+        },
+        "url": {
+          "description": "Canonical public page on feverup.com.",
+          "type": "string"
+        },
+        "youtube_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PlanSimilarResponse": {
+      "properties": {
+        "city_code": {
+          "example": "NYC",
+          "type": "string"
+        },
+        "count": {
+          "description": "Number of related plans returned. Fever fixes the rail at ten; it has no\npaging.",
+          "example": 10,
+          "type": "integer"
+        },
+        "plan_id": {
+          "example": 431445,
+          "type": "integer"
+        },
+        "plans": {
+          "items": {
+            "$ref": "#/definitions/fever.SimilarPlan"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PlansResponse": {
+      "properties": {
+        "bounds": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fever.PlanBounds"
+            }
+          ],
+          "description": "The map bounding box the search was restricted to, when one was sent."
+        },
+        "count": {
+          "description": "The search index's own match count for the city, or for the bounding box\nwhen one was sent. It is NOT the web page's total_plans and the two differ\nmaterially; see the endpoint documentation.",
+          "example": 2382,
+          "type": "integer"
+        },
+        "date_end": {
+          "type": "integer"
+        },
+        "date_start": {
+          "description": "The epoch-seconds window actually sent, when one was sent.",
+          "example": 1794096000,
+          "type": "integer"
+        },
+        "has_next_page": {
+          "description": "True when the upstream reported a further page.",
+          "example": true,
+          "type": "boolean"
+        },
+        "has_previous_page": {
+          "description": "True when a previous page exists.",
+          "type": "boolean"
+        },
+        "locale": {
+          "example": "en",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "plans": {
+          "items": {
+            "$ref": "#/definitions/fever.Plan"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "requested_city_code": {
+          "description": "The city code the request asked for.",
+          "example": "NYC",
+          "type": "string"
+        },
+        "sort_type": {
+          "example": "popularity",
+          "type": "string"
+        },
+        "whatplanfilter_id": {
+          "example": "1040",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.PriceInfo": {
+      "properties": {
+        "amount": {
+          "description": "Advertised price. Volatile; never a final price.",
+          "example": 34.56,
+          "type": "number"
+        },
+        "currency": {
+          "description": "ISO currency code.",
+          "example": "USD",
+          "type": "string"
+        },
+        "hidden": {
+          "description": "True when Fever hides the price on the card.",
+          "type": "boolean"
+        },
+        "max_amount": {
+          "description": "Highest advertised price when the plan quotes a range.",
+          "example": 76,
+          "type": "number"
+        },
+        "strikethrough_amount": {
+          "description": "The pre-discount price the quote strikes through, when a promotion runs.",
+          "example": 34.85,
+          "type": "number"
+        },
+        "strikethrough_discount": {
+          "description": "The promotion's percentage discount, when a promotion runs.",
+          "example": 30,
+          "type": "number"
+        },
+        "type": {
+          "description": "Quote kind. \"from\" is an advertised starting price; \"single\" is a\nsingle-price item such as a gift card.",
+          "example": "from",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.SimilarPlan": {
+      "properties": {
+        "base_locale": {
+          "example": "en-US",
+          "type": "string"
+        },
+        "cover_image_url": {
+          "type": "string"
+        },
+        "first_active_session_date": {
+          "description": "The active session window, ISO-8601 with offset. Dates only.",
+          "example": "2026-12-06T16:00:00-05:00",
+          "type": "string"
+        },
+        "has_available_tickets": {
+          "description": "Display flag Fever sets on the card at read time. Not an inventory or\navailability claim; no session or ticket data is returned.",
+          "type": "boolean"
+        },
+        "has_multiple_venues": {
+          "type": "boolean"
+        },
+        "id": {
+          "example": 404940,
+          "type": "integer"
+        },
+        "is_giveaway": {
+          "type": "boolean"
+        },
+        "is_timeless": {
+          "type": "boolean"
+        },
+        "label": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fever.PlanLabel"
+            }
+          ],
+          "description": "Promotional badge, when the card carries one."
+        },
+        "last_active_session_date": {
+          "example": "2027-02-14T18:30:00-05:00",
+          "type": "string"
+        },
+        "location_hidden": {
+          "type": "boolean"
+        },
+        "location_name": {
+          "description": "Venue or area name as printed, and what kind of place it is, e.g. venue.",
+          "example": "Kaye Playhouse",
+          "type": "string"
+        },
+        "location_type": {
+          "example": "venue",
+          "type": "string"
+        },
+        "name": {
+          "example": "Ballet of Lights: Sleeping Beauty in a Sparkling Show",
+          "type": "string"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fever.SimilarPrice"
+            }
+          ],
+          "description": "Advertised price quote. Volatile display information, never a final price."
+        },
+        "price_hidden": {
+          "description": "True when the card hides its price entirely.",
+          "type": "boolean"
+        },
+        "rating": {
+          "description": "Average rating and how many ratings back it.",
+          "example": 4.12,
+          "type": "number"
+        },
+        "rating_count": {
+          "example": 323,
+          "type": "integer"
+        },
+        "rating_hidden": {
+          "description": "True when Fever hides the rating on the card (typically too few ratings).",
+          "type": "boolean"
+        },
+        "show_is_new_label": {
+          "description": "Card display flags.",
+          "type": "boolean"
+        },
+        "translation_languages": {
+          "description": "Languages the plan is translated into, and the plan's own source locale.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "urgency": {
+          "type": "boolean"
+        },
+        "url": {
+          "description": "Canonical public page on feverup.com.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.SimilarPrice": {
+      "properties": {
+        "amount": {
+          "description": "Advertised price. Volatile; never a final price.",
+          "example": 34.56,
+          "type": "number"
+        },
+        "currency": {
+          "description": "ISO currency code.",
+          "example": "USD",
+          "type": "string"
+        },
+        "hidden": {
+          "description": "True when Fever hides this price on the card.",
+          "type": "boolean"
+        },
+        "max_amount": {
+          "description": "Highest advertised price when the plan quotes a range.",
+          "example": 76,
+          "type": "number"
+        },
+        "strikethrough_amount": {
+          "description": "The pre-discount price the card strikes through, when a promotion runs.",
+          "example": 39.07,
+          "type": "number"
+        },
+        "strikethrough_discount": {
+          "description": "The promotion's percentage discount, when a promotion runs.",
+          "example": 30,
+          "type": "number"
+        },
+        "type": {
+          "description": "Quote kind. \"from\" is an advertised starting price; \"single\" is a\nsingle-price item such as a gift card.",
+          "example": "from",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.TopCitiesResponse": {
+      "properties": {
+        "cities": {
+          "description": "The fixed 25-city list, in the upstream's own order.",
+          "items": {
+            "$ref": "#/definitions/fever.City"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fever.Venue": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "displayed_venue_id": {
+          "description": "The venue id Fever displays for the place, when it differs.",
+          "type": "integer"
+        },
+        "has_place_page": {
+          "description": "True when the venue has its own page on feverup.com.",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "Venue id, the id fever_plan_places and the search venue_ids use.",
+          "example": 11029,
+          "type": "integer"
+        },
+        "is_hidden": {
+          "description": "True when Fever hides the venue.",
+          "type": "boolean"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "locale": {
+          "description": "Locale of the venue record.",
+          "example": "en",
+          "type": "string"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "metro_stations": {
+          "description": "Metro or subway stations near the venue, in the record's own shape.",
+          "type": "object"
+        },
+        "name": {
+          "example": "Kaye Playhouse",
+          "type": "string"
+        },
+        "signed_map_url": {
+          "description": "Static map image URL for the venue.",
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.citiesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.CitiesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.feedResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.FeedResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.filtersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.FiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.planPlacesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.PlanPlacesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.planResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.PlanResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.planSimilarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.PlanSimilarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.plansResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.PlansResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fever.topCitiesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fever.TopCitiesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/fever/cities": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Fever's (feverup.com) city index and returns the matching city records grouped by the upstream's own suggestion type: city id, city code (pass it to fever-plans and fever-filters), name, country, region, slug, language, centre coordinates and thumbnail. Matching is Fever's own fuzzy name match, so search by name (new york, london) rather than by a bare city code: a three-letter code query that matches nothing falls back to the whole top-city list instead of reporting no results. No public route enumerates every Fever city; fever-top-cities is a fixed 25-city seed and this search is the way to reach the rest.",
+        "operationId": "fever-cities",
+        "parameters": [
+          {
+            "description": "City search text, e.g. new york",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "new york"
+          },
+          {
+            "description": "Locale for results, defaults to en-US",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.citiesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Fever cities by name",
+        "tags": [
+          "fever"
+        ]
+      }
+    },
+    "/fever/feed": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one city's curated Fever (feverup.com) feed: every row with its title, subtype, layout and Fever category id, plus the feed's complete pill enum (creative, culture, wellness, tourist, social, luxe, romantic, detective, nightlife, foodie, adventurer, family). This is a discovery surface, not coverage: the rows are editorial carousels, and each row's items are reached through fever-plans with the row's whatplanfilter_id. It exists because fever-filters is incomplete: Fever runs two disjoint category id spaces, and today's NYC feed exposes nine category ids the filter list never lists (558, 566, 655, 851, 865, 871, 1033, 1070, 1109 on 2026-11-08, drifting by city and day), most of which fever-plans accepts as whatplanfilter_id. pill_id filters the rows and is validated against the pills array in the same response, because the enum is only learnable from the response itself; an unknown pill is a typed invalid-params error listing the accepted ids. A served city is identified by a non-empty pills array, so an unserved city_code is a typed invalid-params error naming the code rather than an empty success. Carousel items are deliberately not exposed: the whatplanfilter item route answers 404 upstream for every variant.",
+        "operationId": "fever-feed",
+        "parameters": [
+          {
+            "description": "Fever city code, e.g. NYC",
+            "in": "query",
+            "name": "city_code",
+            "required": true,
+            "type": "string",
+            "x-example": "NYC"
+          },
+          {
+            "description": "Feed pill id to filter the rows, e.g. foodie; the accepted set is the pills array this endpoint returns",
+            "in": "query",
+            "name": "pill_id",
+            "type": "string",
+            "x-example": "foodie"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.feedResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one city's curated Fever feed rows and the feed's pill filter enum",
+        "tags": [
+          "fever"
+        ]
+      }
+    },
+    "/fever/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the complete filter value space Fever publishes for one city: the date windows (Today, Tomorrow, This weekend, Next week, Later) and every category id with its label and page URL. This is the discovery endpoint for fever-plans' whatplanfilter_id parameter, so a caller never has to hard-code a category set, and the set is per city (19 categories for NYC, 17 for LAX). The date window ids are Fever's own shortcuts for display; fever-plans takes epoch-second bounds rather than these ids.",
+        "operationId": "fever-filters",
+        "parameters": [
+          {
+            "description": "Fever city code, e.g. NYC",
+            "in": "query",
+            "name": "city_code",
+            "required": true,
+            "type": "string",
+            "x-example": "NYC"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.filtersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one city's complete Fever category and date filter value space",
+        "tags": [
+          "fever"
+        ]
+      }
+    },
+    "/fever/plan": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Fever (feverup.com) plan: name, description, canonical page, city, category labels, advertised from-price, every place it happens at with coordinates, gallery images, the first and last session dates, translation languages and the plan's own session flags, plus its descriptive metadata, locales, media gallery, cancellation and exchange policy and immersive page content. This reads Fever's JSON plan route rather than the Angular page that carries the same record, so one plan costs a few kilobytes instead of a few hundred. An unknown plan id is a 404. The price is the advertised starting price and is volatile; it is never a final or purchasable price, and no ticket, session-availability or checkout data is returned.",
+        "operationId": "fever-plan",
+        "parameters": [
+          {
+            "description": "Numeric Fever plan id from fever-plans",
+            "in": "query",
+            "name": "plan_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 431445
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.planResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Fever plan's detail record",
+        "tags": [
+          "fever"
+        ]
+      }
+    },
+    "/fever/plan-places": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the venue cards Fever (feverup.com) shows for one plan: each venue's Fever venue id (the same id space as fever-plans' venue_ids), name, the venue's own description and its images. The venue description and images are not part of fever-plan, which carries each place's address and coordinates instead. Many plans have venue cards; a real plan without them returns an empty places list, while an unknown plan_id is a 404 (checked against the plan-detail route only when the list comes back empty).",
+        "operationId": "fever-plan-places",
+        "parameters": [
+          {
+            "description": "Numeric Fever plan id from fever-plans",
+            "in": "query",
+            "name": "plan_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 431445
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.planPlacesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the venue cards for one Fever plan",
+        "tags": [
+          "fever"
+        ]
+      }
+    },
+    "/fever/plan-similar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Fever's (feverup.com) related-plans rail for one plan: the ten plans Fever recommends alongside it, scoped to a city. Each card carries the plan id (pass it to fever-plan), name, canonical page, cover image, advertised from-price with any promotional strike-through and discount, rating and rating count, the promotional label, the venue name and type, translation languages and the active session window. city_code is required and is a real scope: the same plan with LON returns London plans. An unknown city_code is a 400; an unknown plan_id is a 404 (checked against the plan-detail route only when the rail comes back empty). The rail has a fixed length and no paging. Prices are advertised display prices, never final, and has_available_tickets is a card display flag, not ticket or session availability.",
+        "operationId": "fever-plan-similar",
+        "parameters": [
+          {
+            "description": "Numeric Fever plan id from fever-plans",
+            "in": "query",
+            "name": "plan_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 431445
+          },
+          {
+            "description": "Fever city code that scopes the related plans, e.g. NYC",
+            "in": "query",
+            "name": "city_code",
+            "required": true,
+            "type": "string",
+            "x-example": "NYC"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.planSimilarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the plans Fever relates to one plan, in one city",
+        "tags": [
+          "fever"
+        ]
+      }
+    },
+    "/fever/plans": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of Fever's (feverup.com) plan catalogue for a city, optionally filtered by category and session-date window and ordered by one of Fever's own sort values. This is the category and date browse Fever's own website refuses (its listing API is a 403), served from the public search endpoint the site and its app already use. page_size is capped at 100: the upstream silently truncates larger values to 100 rows, so anything above 100 is rejected. date_start and date_end are epoch SECONDS; date_start is required whenever a window is given, and a millisecond value is rejected because the upstream silently answers an empty window for one. Category ids come from fever-filters. Latitudes/longitudes default to the city's own centre from fever-top-cities; a city outside that list needs an explicit pair. city_code alone does not lock results to the city (larger pages mix in nearby cities); a map bounding box (ne_lat, ne_lng, sw_lat, sw_lng, all four together) is Fever's own map-mode scope and restricts plans to that area, overriding city_code, and its centre becomes the default search centre. sort_type=distance also fills each plan's distance_km. count is the search index's own match count (for the box, when one is sent) and is not the website's total_plans, so the two can differ materially.",
+        "operationId": "fever-plans",
+        "parameters": [
+          {
+            "description": "Fever city code, e.g. NYC",
+            "in": "query",
+            "name": "city_code",
+            "required": true,
+            "type": "string",
+            "x-example": "NYC"
+          },
+          {
+            "description": "Free-text query; empty means no keyword filter",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "jazz"
+          },
+          {
+            "description": "Response language for the search index, defaults to en",
+            "in": "query",
+            "name": "locale",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Latitude of the search centre; supply with longitude. Defaults to the city's own centre",
+            "in": "query",
+            "name": "latitude",
+            "type": "number",
+            "x-example": 40.736009
+          },
+          {
+            "description": "Longitude of the search centre; supply with latitude",
+            "in": "query",
+            "name": "longitude",
+            "type": "number",
+            "x-example": -73.984188
+          },
+          {
+            "description": "1-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Plans per page, defaults to 20, maximum 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Fever category id from fever-filters, e.g. 1040",
+            "in": "query",
+            "name": "whatplanfilter_id",
+            "type": "string",
+            "x-example": "1040"
+          },
+          {
+            "description": "Earliest session date in epoch SECONDS; required when date_end is set",
+            "in": "query",
+            "name": "date_start",
+            "type": "integer",
+            "x-example": 1794096000
+          },
+          {
+            "description": "Latest session date in epoch SECONDS; only with date_start",
+            "in": "query",
+            "name": "date_end",
+            "type": "integer",
+            "x-example": 1796688000
+          },
+          {
+            "description": "Result ordering",
+            "enum": [
+              "popularity",
+              "price",
+              "rating",
+              "closest_session",
+              "distance",
+              "random",
+              "id"
+            ],
+            "in": "query",
+            "name": "sort_type",
+            "type": "string",
+            "x-example": "popularity"
+          },
+          {
+            "description": "North-east corner latitude of a map bounding box; set all four box corners together",
+            "in": "query",
+            "name": "ne_lat",
+            "type": "number",
+            "x-example": 40.8
+          },
+          {
+            "description": "North-east corner longitude of the map bounding box",
+            "in": "query",
+            "name": "ne_lng",
+            "type": "number",
+            "x-example": -73.93
+          },
+          {
+            "description": "South-west corner latitude of the map bounding box",
+            "in": "query",
+            "name": "sw_lat",
+            "type": "number",
+            "x-example": 40.7
+          },
+          {
+            "description": "South-west corner longitude of the map bounding box",
+            "in": "query",
+            "name": "sw_lng",
+            "type": "number",
+            "x-example": -74.02
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.plansResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List and filter Fever plans for a city",
+        "tags": [
+          "fever"
+        ]
+      }
+    },
+    "/fever/top-cities": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Fever's (feverup.com) fixed list of 25 top cities, in the upstream's own order, with each city's id, code, name, country, region, slug, language, centre coordinates and thumbnail. This is the only enumerable city surface on the platform: it is a top list and not the complete city set, so use fever-cities to find a city outside it. It takes no parameters and has no paging.",
+        "operationId": "fever-top-cities",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fever.topCitiesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Fever's fixed top-city seed",
+        "tags": [
+          "fever"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "fever"
+    }
+  ]
+}
