@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/fever",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Crawlora Fever API client with 8 endpoints for public event and experience discovery, cities, and venues",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=fever-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-fever/issues" },

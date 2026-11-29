@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted Fever API. It exposes 8 endpoints
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-fever</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
