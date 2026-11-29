@@ -9,7 +9,7 @@ import {
 
 export class FeverClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-fever-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-fever-js/0.2.0" });
     this["cities"] = (...args) => this.request("fever-cities", ...args);
     this["feed"] = (...args) => this.request("fever-feed", ...args);
     this["filters"] = (...args) => this.request("fever-filters", ...args);
@@ -30,5 +30,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default FeverClient;

@@ -13,9 +13,7 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            fever: FeverApi {
-                inner: Arc::clone(&inner),
-            },
+            fever: FeverApi { inner: Arc::clone(&inner) },
         }
     }
 }
@@ -109,50 +107,35 @@ pub struct FeverApi {
 
 impl FeverApi {
     pub async fn cities(&self, params: FeverCitiesParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-cities", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-cities", &params, RequestOptions::default()).await
     }
 
     pub async fn feed(&self, params: FeverFeedParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-feed", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-feed", &params, RequestOptions::default()).await
     }
 
     pub async fn filters(&self, params: FeverFiltersParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-filters", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-filters", &params, RequestOptions::default()).await
     }
 
     pub async fn plan(&self, params: FeverPlanParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-plan", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-plan", &params, RequestOptions::default()).await
     }
 
     pub async fn plan_places(&self, params: FeverPlanPlacesParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-plan-places", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-plan-places", &params, RequestOptions::default()).await
     }
 
     pub async fn plan_similar(&self, params: FeverPlanSimilarParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-plan-similar", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-plan-similar", &params, RequestOptions::default()).await
     }
 
     pub async fn plans(&self, params: FeverPlansParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-plans", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-plans", &params, RequestOptions::default()).await
     }
 
     pub async fn top_cities(&self, params: FeverTopCitiesParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("fever-top-cities", &params, RequestOptions::default())
-            .await
+        self.inner.call("fever-top-cities", &params, RequestOptions::default()).await
     }
+
 }

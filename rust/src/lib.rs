@@ -1,7 +1,7 @@
 mod client;
 mod error;
-pub mod models;
 mod operation;
+pub mod models;
 mod operations_generated;
 pub mod services_generated;
 

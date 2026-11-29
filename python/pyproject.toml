@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-fever"
-version = "0.1.0"
+version = "0.2.0"
 description = "Crawlora Fever API client with 8 endpoints for public event and experience discovery, cities, and venues"
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "fever", "fever-api", "fever-scraper", "fever-data", "fever-cities", "fever-venues"]

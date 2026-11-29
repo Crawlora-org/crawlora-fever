@@ -1186,13 +1186,6 @@
             "name": "locale",
             "type": "string",
             "x-example": "en-US"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1257,13 +1250,6 @@
             "name": "pill_id",
             "type": "string",
             "x-example": "foodie"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1321,13 +1307,6 @@
             "required": true,
             "type": "string",
             "x-example": "NYC"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1391,13 +1370,6 @@
             "required": true,
             "type": "integer",
             "x-example": 431445
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1461,13 +1433,6 @@
             "required": true,
             "type": "integer",
             "x-example": 431445
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1539,13 +1504,6 @@
             "required": true,
             "type": "string",
             "x-example": "NYC"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1716,13 +1674,6 @@
             "name": "sw_lng",
             "type": "number",
             "x-example": -74.02
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1772,15 +1723,6 @@
         ],
         "description": "Returns Fever's (feverup.com) fixed list of 25 top cities, in the upstream's own order, with each city's id, code, name, country, region, slug, language, centre coordinates and thumbnail. This is the only enumerable city surface on the platform: it is a top list and not the complete city set, so use fever-cities to find a city outside it. It takes no parameters and has no paging.",
         "operationId": "fever-top-cities",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+- Updated operation contracts: fever-cities, fever-feed, fever-filters, fever-plan, fever-plan-places, fever-plan-similar, fever-plans, fever-top-cities.
+
 ## 0.1.0 — 2026-10-07
 
 - Initial Fever platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.
