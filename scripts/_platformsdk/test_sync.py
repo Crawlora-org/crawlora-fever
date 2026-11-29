@@ -94,6 +94,11 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
         "x": [("trending", "trending"), ("post", "post/{id}")],
         "instagram": [("profile", "profile/{username}"), ("post", "post/{id}/{post_id}")],
         "linkedin": [("company", "company/{id}"), ("product-categories", "product/categories")],
+        "luma": [("categories", "categories"), ("places", "places")],
+        "booksy": [("categories", "categories"), ("businesses", "businesses")],
+        "fever": [("top-cities", "top-cities"), ("cities", "cities")],
+        "boardgamegeek": [("taxonomy", "taxonomy"), ("game", "game/1")],
+        "klook": [("categories", "categories"), ("search", "search")],
         "amazon": [("search", "search"), ("product", "product")],
         "imdb": [("search", "search"), ("charts", "charts")],
         "google": [("news", "news"), ("suggest", "suggest")],
@@ -117,7 +122,7 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
             "modrinth", "openligadb", "speedrun",
             "fortnite", "lichess", "liquipedia", "chesscom", "nba", "faceit",
             "mlb", "yahoo-sports", "yahoo-finance", "draftkings", "rottentomatoes",
-            "x", "instagram", "linkedin",
+            "x", "instagram", "linkedin", "luma", "booksy", "fever", "boardgamegeek", "klook",
         }:
             operation["parameters"] = [
                 {"name": "q", "in": "query", "type": "string", "required": False},
