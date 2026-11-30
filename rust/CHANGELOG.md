@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+- Updated operation contracts: fever-plan, fever-plan-similar.
+
 ## 0.2.0 — 2026-11-30
 
 - Updated operation contracts: fever-cities, fever-feed, fever-filters, fever-plan, fever-plan-places, fever-plan-similar, fever-plans, fever-top-cities.

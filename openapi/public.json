@@ -534,6 +534,10 @@
         "exchange_policy": {
           "type": "object"
         },
+        "extras": {
+          "description": "Extras carries every upstream plan member the typed fields do not model\n(default_session, session_recommendation, partner ids, access rules, ...).",
+          "type": "object"
+        },
         "first_active_session_date": {
           "description": "The active window, which can differ from the session window above.",
           "type": "string"
@@ -684,6 +688,10 @@
           "description": "Number of related plans returned. Fever fixes the rail at ten; it has no\npaging.",
           "example": 10,
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model: the\nrecommendation_tracker_id and each card's unmodelled members under\n`results`, aligned with the upstream list.",
+          "type": "object"
         },
         "plan_id": {
           "example": 431445,

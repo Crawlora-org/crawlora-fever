@@ -106,6 +106,7 @@ export interface ModelFeverPlanSimilarResponseDoc {
 export interface ModelFeverPlanSimilarResponse {
   "city_code"?: string;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "plan_id"?: number;
   "plans"?: Array<ModelFeverSimilarPlan>;
 }
@@ -193,6 +194,7 @@ export interface ModelFeverPlanResponse {
   "custom_labels"?: Record<string, unknown>;
   "description"?: string;
   "exchange_policy"?: Record<string, unknown>;
+  "extras"?: Record<string, unknown>;
   "first_active_session_date"?: string;
   "first_session_date"?: string;
   "gallery"?: Array<string>;

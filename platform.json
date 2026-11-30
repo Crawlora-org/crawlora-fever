@@ -2,11 +2,11 @@
   "api_path_prefix": "/fever/",
   "async_class_name": "AsyncFeverClient",
   "class_name": "FeverClient",
-  "contract_revision": "sha256:7b0856d741e6e80d9892a498861f9e693bcdd6f5c2e79fd0a12dc9decb9affdb",
+  "contract_revision": "sha256:7d37b5ba899bf723bf347fb842ae5c48575d2e5222bdb401998950ff2b28b67e",
   "display_name": "Fever",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-fever",
-  "golang_version": "0.2.0",
+  "golang_version": "0.3.0",
   "group_name": "fever",
   "java_description": "Java client for Crawlora's hosted Fever API, with public event and experience discovery, cities, and venues. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-fever",
@@ -18,6 +18,13 @@
   "platform": "fever",
   "python_name": "crawlora-fever",
   "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: fever-plan, fever-plan-similar."
+      ],
+      "date": "2026-11-30",
+      "version": "0.3.0"
+    },
     {
       "changes": [
         "Updated operation contracts: fever-cities, fever-feed, fever-filters, fever-plan, fever-plan-places, fever-plan-similar, fever-plans, fever-top-cities."
@@ -38,6 +45,6 @@
   "ruby_gem_name": "crawlora-fever",
   "rust_crate_name": "crawlora-fever",
   "rust_module_name": "crawlora_fever",
-  "source_contract_sha256": "1bd4a5a5016d82f4e03982650091822d9fd32cb21ffb925df507fba88b609922",
-  "version": "0.2.0"
+  "source_contract_sha256": "94666cc0ac9c790e6660ad6124069f4bcfa133d995b1ce371a8674f716e280a4",
+  "version": "0.3.0"
 }

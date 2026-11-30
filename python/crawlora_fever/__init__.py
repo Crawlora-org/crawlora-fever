@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = FeverClient
 AsyncClient = AsyncFeverClient
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 DISPLAY_NAME = 'Fever'
 PLATFORM = 'fever'
-CONTRACT_REVISION = 'sha256:7b0856d741e6e80d9892a498861f9e693bcdd6f5c2e79fd0a12dc9decb9affdb'
+CONTRACT_REVISION = 'sha256:7d37b5ba899bf723bf347fb842ae5c48575d2e5222bdb401998950ff2b28b67e'
 
 __all__ = [
     "FeverClient", "AsyncFeverClient", "Client", "AsyncClient",

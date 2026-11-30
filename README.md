@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted Fever API. Access 8 API endpoin
 - Python: [`crawlora-fever`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-fever`](go.mod)
 - Ruby: [`crawlora-fever`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-fever:0.2.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-fever:0.3.0`](java/README.md)
 - PHP: [`crawlora/fever`](php/README.md)
 - Rust: [`crawlora-fever`](rust/README.md)
 

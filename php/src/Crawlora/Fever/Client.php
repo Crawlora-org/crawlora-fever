@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'fever';
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
     public const OPERATION_COUNT = 8;
     public const OPERATION_IDS = ["fever-cities", "fever-feed", "fever-filters", "fever-plan", "fever-plan-places", "fever-plan-similar", "fever-plans", "fever-top-cities"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-fever-php/0.2.0',
+            'User-Agent: crawlora-fever-php/0.3.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

@@ -131,6 +131,7 @@ ModelFeverPlanSimilarResponseDoc = TypedDict('ModelFeverPlanSimilarResponseDoc',
 ModelFeverPlanSimilarResponse = TypedDict('ModelFeverPlanSimilarResponse', {
     'city_code': NotRequired[str],
     'count': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
     'plan_id': NotRequired[int],
     'plans': NotRequired[list[ModelFeverSimilarPlan]],
 }, total=False)
@@ -218,6 +219,7 @@ ModelFeverPlanResponse = TypedDict('ModelFeverPlanResponse', {
     'custom_labels': NotRequired[dict[str, Any]],
     'description': NotRequired[str],
     'exchange_policy': NotRequired[dict[str, Any]],
+    'extras': NotRequired[dict[str, Any]],
     'first_active_session_date': NotRequired[str],
     'first_session_date': NotRequired[str],
     'gallery': NotRequired[list[str]],

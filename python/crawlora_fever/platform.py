@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class FeverClient(CrawloraClient):
     """Synchronous Fever API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-fever-python/0.2.0')
+        kwargs.setdefault('user_agent', 'crawlora-fever-python/0.3.0')
         super().__init__(*args, **kwargs)
 
     def cities(self, **params: Any) -> Any:
@@ -61,7 +61,7 @@ class FeverClient(CrawloraClient):
 class AsyncFeverClient(AsyncCrawloraClient):
     """Asynchronous Fever API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-fever-python/0.2.0')
+        kwargs.setdefault('user_agent', 'crawlora-fever-python/0.3.0')
         super().__init__(*args, **kwargs)
 
     async def cities(self, **params: Any) -> Any:

@@ -429,6 +429,8 @@ pub struct ModelFeverPlanResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub exchange_policy: Option<serde_json::Value>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "first_active_session_date",
         default,
@@ -577,6 +579,8 @@ pub struct ModelFeverPlanSimilarResponse {
     pub city_code: Option<String>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "plan_id", default, skip_serializing_if = "Option::is_none")]
     pub plan_id: Option<i64>,
     #[serde(rename = "plans", default, skip_serializing_if = "Option::is_none")]
