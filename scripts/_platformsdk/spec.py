@@ -104,239 +104,65 @@ PLATFORM_PATH_PREFIXES = {
 PLATFORM_EXCLUDED_OPERATIONS = {
     "google": frozenset({"google-search"}),
 }
-JAVA_DESCRIPTIONS = {
-    "sofascore": (
-        "Java client for Crawlora's hosted SofaScore API, with direct methods for live events, match details, "
-        "lineups, statistics, tournaments, and player/team data. Requires a Crawlora API key."
-    ),
-    "flashscore": (
-        "Java client for Crawlora's hosted Flashscore API, with methods for scores, match details, competitions, "
-        "teams, players, odds, and news. Requires a Crawlora API key."
-    ),
-    "fotmob": (
-        "Java client for Crawlora's hosted FotMob API, with methods for leagues, matches, fixtures, teams, "
-        "players, search, standings, news, and rankings. Requires a Crawlora API key."
-    ),
-    "youtube": (
-        "Java client for Crawlora's hosted YouTube API, with methods for search, channels, videos, playlists, "
-        "comments, captions, and transcripts. Requires a Crawlora API key."
-    ),
-    "bbb": (
-        "Java client for Crawlora's hosted Better Business Bureau API, with methods for business search, profiles, "
-        "complaints, reviews, categories, and ScamTracker reports. Requires a Crawlora API key."
-    ),
-    "reddit": (
-        "Java client for Crawlora's hosted Reddit API, with search, post and comment details, subreddit feeds, "
-        "user history, domain listings, trends, and leads. Requires a Crawlora API key."
-    ),
-    "tiktok": (
-        "Java client for Crawlora's hosted TikTok API, with video, user, and hashtag search; profiles and posts; "
-        "comments; trends; Creative Center; and Top Ads data. Requires a Crawlora API key."
-    ),
-    "amazon": (
-        "Java client for Crawlora's hosted Amazon Marketplace API, with product search, suggestions, product details, "
-        "and chart/category discovery. Requires a Crawlora API key."
-    ),
-    "imdb": (
-        "Java client for Crawlora's hosted IMDb API, with title and name search, charts, ratings, credits, awards, "
-        "episodes, reviews, images, and title metadata. Requires a Crawlora API key."
-    ),
-    "google": (
-        "Java client for Crawlora's hosted Google API, with Maps search, places, reviews and photos; News; Trends; "
-        "Finance quotes and markets; suggestions; videos; and jobs. Requires a Crawlora API key."
-    ),
-    "bing": (
-        "Java client for Crawlora's hosted Bing API, with web, news, image, and video search plus query suggestions. "
-        "Requires a Crawlora API key."
-    ),
-    "brave": (
-        "Java client for Crawlora's hosted Brave Search API, with web, news, image, and video search plus query "
-        "suggestions. Requires a Crawlora API key."
-    ),
-    "duckduckgo": (
-        "Java client for Crawlora's hosted DuckDuckGo API, with web, news, image, video, and shopping search plus "
-        "query suggestions. Requires a Crawlora API key."
-    ),
-    "ebay": (
-        "Java client for Crawlora's hosted eBay API, with listing search, item details, seller profiles, feedback and "
-        "shops, and eBay Live streams. Requires a Crawlora API key."
-    ),
-    "googleplay": (
-        "Java client for Crawlora's hosted Google Play API, with app search, details, reviews, ratings, permissions, "
-        "data safety, charts, similar apps, and developers. Requires a Crawlora API key."
-    ),
-    "appstore": (
-        "Java client for Crawlora's hosted App Store API, with app search, details, reviews, ratings, privacy labels, "
-        "version history, charts, editorial collections, and developers. Requires a Crawlora API key."
-    ),
-    "airbnb": (
-        "Java client for Crawlora's hosted Airbnb API, with listing search, room details, calendars and reviews, and "
-        "host profiles, listings and reviews. Requires a Crawlora API key."
-    ),
-    "spotify": (
-        "Java client for Crawlora's hosted Spotify API, with search, tracks, albums, artists, playlists, profiles, "
-        "audiobooks, charts, and podcast shows and episodes. Requires a Crawlora API key."
-    ),
-    "tiktok-mobile": (
-        "Java client for Crawlora's hosted TikTok Mobile API, with mobile feed, search, video, creator, music, "
-        "LIVE, and place endpoints. Requires a Crawlora API key."
-    ),
-    "xiaohongshu": (
-        "Java client for Crawlora's hosted Xiaohongshu API, with public explore feeds, note details, comments, "
-        "and search suggestions. Requires a Crawlora API key."
-    ),
-    "rednote": (
-        "Java client for Crawlora's hosted RedNote API, with public explore feeds, note details, comments, "
-        "and search suggestions. Requires a Crawlora API key."
-    ),
-    "kick": (
-        "Java client for Crawlora's hosted Kick API, with channels, livestreams, clips, categories, search, "
-        "and public mobile-app catalogues. Requires a Crawlora API key."
-    ),
-    "wattpad": (
-        "Java client for Crawlora's hosted Wattpad API, with story, author, search, category, language, "
-        "and public comment data. Requires a Crawlora API key."
-    ),
-    "reelshort": (
-        "Java client for Crawlora's hosted ReelShort API, with title discovery, search, movie details, "
-        "new releases, and public Fandom articles. Requires a Crawlora API key."
-    ),
-    "dramabox": (
-        "Java client for Crawlora's hosted DramaBox API, with title discovery, categories, search, rankings, "
-        "recommendations, and public title details. Requires a Crawlora API key."
-    ),
-    "wallapop": (
-        "Java client for Crawlora's hosted Wallapop API, with public listing search, categories, filters, "
-        "and item details. Requires a Crawlora API key."
-    ),
-    "jumia": (
-        "Java client for Crawlora's hosted Jumia API, with country and category discovery, product search, "
-        "and product details. Requires a Crawlora API key."
-    ),
-    "cardmarket": (
-        "Java client for Crawlora's hosted Cardmarket API, with game and catalogue discovery, product lookup, "
-        "and price guides. Requires a Crawlora API key."
-    ),
-    "fanduel": (
-        "Java client for Crawlora's hosted FanDuel API, with public racing, casino catalogue, and research data. "
-        "Requires a Crawlora API key."
-    ),
-    "fussballde": (
-        "Java client for Crawlora's hosted Fussball.de API, with amateur football clubs, players, matches, "
-        "statistics, news, and federation data. Requires a Crawlora API key."
-    ),
-    "opendota": (
-        "Java client for Crawlora's hosted OpenDota API, with Dota 2 matches, heroes, players, teams, leagues, "
-        "statistics, and game constants. Requires a Crawlora API key."
-    ),
-    "cricbuzz": (
-        "Java client for Crawlora's hosted Cricbuzz API, with cricket matches, schedules, news, rankings, "
-        "series, and records. Requires a Crawlora API key."
-    ),
-    "gosugamers": (
-        "Java client for Crawlora's hosted GosuGamers API, with esports matches, results, tournaments, games, "
-        "news, and articles. Requires a Crawlora API key."
-    ),
-    "lolesports": (
-        "Java client for Crawlora's hosted LoL Esports API, with leagues, schedules, live and completed events, "
-        "teams, players, and game details. Requires a Crawlora API key."
-    ),
-    "vlr": (
-        "Java client for Crawlora's hosted VLR.gg API, with Valorant matches, events, results, rankings, "
-        "statistics, news, and forum data. Requires a Crawlora API key."
-    ),
-    "bo3": (
-        "Java client for Crawlora's hosted BO3.gg API, with Counter-Strike and Valorant matches, teams, players, "
-        "tournaments, rankings, news, and statistics. Requires a Crawlora API key."
-    ),
-    "modrinth": (
-        "Java client for Crawlora's hosted Modrinth API, with project search and metadata, versions, dependencies, "
-        "collections, organizations, and file compatibility. Requires a Crawlora API key."
-    ),
-    "openligadb": (
-        "Java client for Crawlora's hosted OpenLigaDB API, with sports and league discovery, fixtures, match results, "
-        "standings, scorers, and team match history. Requires a Crawlora API key."
-    ),
-    "speedrun": (
-        "Java client for Crawlora's hosted Speedrun.com API, with game and category discovery, leaderboards, "
-        "records, variables, and run metadata. Requires a Crawlora API key."
-    ),
-    "fortnite": (
-        "Java client for Crawlora's hosted Fortnite API, with public island discovery, genres, rankings, "
-        "and engagement metrics. Requires a Crawlora API key."
-    ),
-    "lichess": (
-        "Java client for Crawlora's hosted Lichess API, with puzzles, tablebases, tournaments, cloud evaluations, "
-        "and public event listings. Requires a Crawlora API key."
-    ),
-    "liquipedia": (
-        "Java client for Crawlora's hosted Liquipedia API, with wiki discovery, pages, search, categories, "
-        "recent changes, links, and backlinks. Requires a Crawlora API key."
-    ),
-    "chesscom": (
-        "Java client for Crawlora's hosted Chess.com API, with puzzles, player and club resources, tournaments, "
-        "and public team matches. Requires a Crawlora API key."
-    ),
-    "nba": (
-        "Java client for Crawlora's hosted NBA API, with games, standings, player and team statistics, "
-        "play-by-play, and dashboards. Requires a Crawlora API key."
-    ),
-    "faceit": (
-        "Java client for Crawlora's hosted FACEIT API, with leaderboards, players, teams, matches, tournaments, "
-        "clips, hubs, and public game modes. Requires a Crawlora API key."
-    ),
-    "mlb": (
-        "Java client for Crawlora's hosted MLB API, with game schedules and details, box scores, standings, "
-        "player and team statistics, news, and league discovery. Requires a Crawlora API key."
-    ),
-    "yahoo-sports": (
-        "Java client for Crawlora's hosted Yahoo Sports API, with league, team, player, game, schedule, "
-        "standings, rankings, and fantasy sports data. Requires a Crawlora API key."
-    ),
-    "yahoo-finance": (
-        "Java client for Crawlora's hosted Yahoo Finance API, with quotes, market data, company information, "
-        "financial statements, calendars, and chart history. Requires a Crawlora API key."
-    ),
-    "draftkings": (
-        "Java client for Crawlora's hosted DraftKings API, with public sportsbook, racing, daily fantasy, "
-        "Pick6, casino, and prediction-market catalogues. Requires a Crawlora API key."
-    ),
-    "rottentomatoes": (
-        "Java client for Crawlora's hosted Rotten Tomatoes API, with movie and TV discovery, browse filters, "
-        "critic profiles, reviews, and title details. Requires a Crawlora API key."
-    ),
-    "x": (
-        "Java client for Crawlora's hosted X API, with post search and details, profile information, "
-        "highlights, and public timeline data. Requires a Crawlora API key."
-    ),
-    "instagram": (
-        "Java client for Crawlora's hosted Instagram API, with public profile, post, comment, and Reels data. "
-        "Requires a Crawlora API key."
-    ),
-    "linkedin": (
-        "Java client for Crawlora's hosted LinkedIn API, with public company and product catalogue data. "
-        "Requires a Crawlora API key."
-    ),
-    "luma": (
-        "Java client for Crawlora's hosted Luma API, with public event, calendar, category, and place discovery. "
-        "Requires a Crawlora API key."
-    ),
-    "booksy": (
-        "Java client for Crawlora's hosted Booksy API, with public business search, categories, services, and reviews. "
-        "Requires a Crawlora API key."
-    ),
-    "fever": (
-        "Java client for Crawlora's hosted Fever API, with public event and experience discovery, cities, and venues. "
-        "Requires a Crawlora API key."
-    ),
-    "boardgamegeek": (
-        "Java client for Crawlora's hosted BoardGameGeek API, with public game, geeklist, review, thread, and taxonomy data. "
-        "Requires a Crawlora API key."
-    ),
-    "klook": (
-        "Java client for Crawlora's hosted Klook API, with public activity and attraction discovery, destinations, and reviews. "
-        "Requires a Crawlora API key."
-    ),
+PLATFORM_COVERAGE = {
+    "sofascore": "live events, match details, lineups, statistics, tournaments, and player/team data",
+    "flashscore": "scores, match details, competitions, teams, players, odds, and news",
+    "fotmob": "leagues, matches, fixtures, teams, players, search, standings, news, and rankings",
+    "youtube": "search, channels, videos, playlists, comments, captions, and transcripts",
+    "bbb": "business search, profiles, complaints, reviews, categories, and ScamTracker reports",
+    "reddit": "search, post and comment details, subreddit feeds, user history, domain listings, trends, and leads",
+    "tiktok": "video, user, and hashtag search; profiles and posts; comments; trends; Creative Center; and Top Ads data",
+    "amazon": "product search, suggestions, product details, and chart/category discovery",
+    "imdb": "title and name search, charts, ratings, credits, awards, episodes, reviews, images, and title metadata",
+    "google": "Maps search, places, reviews and photos; News; Trends; Finance quotes and markets; suggestions; videos; and jobs",
+    "bing": "web, news, image, and video search plus query suggestions",
+    "brave": "web, news, image, and video search plus query suggestions",
+    "duckduckgo": "web, news, image, video, and shopping search plus query suggestions",
+    "ebay": "listing search, item details, seller profiles, feedback and shops, and eBay Live streams",
+    "googleplay": "app search, details, reviews, ratings, permissions, data safety, charts, similar apps, and developers",
+    "appstore": "app search, details, reviews, ratings, privacy labels, version history, charts, editorial collections, and developers",
+    "airbnb": "listing search, room details, calendars and reviews, and host profiles, listings and reviews",
+    "spotify": "search, tracks, albums, artists, playlists, profiles, audiobooks, charts, and podcast shows and episodes",
+    "tiktok-mobile": "mobile feed, search, video, creator, music, LIVE, and place endpoints",
+    "xiaohongshu": "public explore feeds, note details, comments, and search suggestions",
+    "rednote": "public explore feeds, note details, comments, and search suggestions",
+    "kick": "channels, livestreams, clips, categories, search, and public mobile-app catalogues",
+    "wattpad": "story, author, search, category, language, and public comment data",
+    "reelshort": "title discovery, search, movie details, new releases, and public Fandom articles",
+    "dramabox": "title discovery, categories, search, rankings, recommendations, and public title details",
+    "wallapop": "public listing search, categories, filters, and item details",
+    "jumia": "country and category discovery, product search, and product details",
+    "cardmarket": "game and catalogue discovery, product lookup, and price guides",
+    "fanduel": "public racing, casino catalogue, and research data",
+    "fussballde": "amateur football clubs, players, matches, statistics, news, and federation data",
+    "opendota": "Dota 2 matches, heroes, players, teams, leagues, statistics, and game constants",
+    "cricbuzz": "cricket matches, schedules, news, rankings, series, and records",
+    "gosugamers": "esports matches, results, tournaments, games, news, and articles",
+    "lolesports": "leagues, schedules, live and completed events, teams, players, and game details",
+    "vlr": "Valorant matches, events, results, rankings, statistics, news, and forum data",
+    "bo3": "Counter-Strike and Valorant matches, teams, players, tournaments, rankings, news, and statistics",
+    "modrinth": "project search and metadata, versions, dependencies, collections, organizations, and file compatibility",
+    "openligadb": "sports and league discovery, fixtures, match results, standings, scorers, and team match history",
+    "speedrun": "game and category discovery, leaderboards, records, variables, and run metadata",
+    "fortnite": "public island discovery, genres, rankings, and engagement metrics",
+    "lichess": "puzzles, tablebases, tournaments, cloud evaluations, and public event listings",
+    "liquipedia": "wiki discovery, pages, search, categories, recent changes, links, and backlinks",
+    "chesscom": "puzzles, player and club resources, tournaments, and public team matches",
+    "nba": "games, standings, player and team statistics, play-by-play, and dashboards",
+    "faceit": "leaderboards, players, teams, matches, tournaments, clips, hubs, and public game modes",
+    "mlb": "game schedules and details, box scores, standings, player and team statistics, news, and league discovery",
+    "yahoo-sports": "league, team, player, game, schedule, standings, rankings, and fantasy sports data",
+    "yahoo-finance": "quotes, market data, company information, financial statements, calendars, and chart history",
+    "draftkings": "public sportsbook, racing, daily fantasy, Pick6, casino, and prediction-market catalogues",
+    "rottentomatoes": "movie and TV discovery, browse filters, critic profiles, reviews, and title details",
+    "x": "post search and details, profile information, highlights, and public timeline data",
+    "instagram": "public profile, post, comment, and Reels data",
+    "linkedin": "public company and product catalogue data",
+    "luma": "public event, calendar, category, and place discovery",
+    "booksy": "public business search, categories, services, and reviews",
+    "fever": "public event and experience discovery, cities, and venues",
+    "boardgamegeek": "public game, geeklist, review, thread, and taxonomy data",
+    "klook": "public activity and attraction discovery, destinations, and reviews",
 }
 HTTP_METHODS = frozenset({"get", "put", "post", "delete", "options", "head", "patch"})
 
@@ -345,6 +171,16 @@ def config_for(platform: str, *, version: str = "0.1.0", revision: str = "") -> 
     if platform not in PLATFORMS:
         raise ValueError(f"unsupported platform: {platform}")
     display, cls = PLATFORMS[platform]
+    coverage = PLATFORM_COVERAGE.get(platform, f"the supported {display} endpoints")
+    java_description = (
+        f"Java client for Crawlora's hosted {display} API. Access {coverage}. "
+        "Requires a Crawlora API key."
+    )
+    if platform == "bing":
+        java_description = (
+            "Java client for Crawlora's hosted Bing Search API. Get structured web, news, image, and video "
+            "results plus query suggestions for keyword monitoring and search research. Requires a Crawlora API key."
+        )
     return {
         "platform": platform,
         "display_name": display,
@@ -367,11 +203,8 @@ def config_for(platform: str, *, version: str = "0.1.0", revision: str = "") -> 
         "rust_module_name": "crawlora_" + platform.replace("-", "_"),
         "maven_group_id": "net.crawlora",
         "maven_artifact_id": "crawlora-" + platform,
-        "java_description": JAVA_DESCRIPTIONS.get(
-            platform,
-            f"Java client for Crawlora's hosted {display} API, with direct methods for supported operations. "
-            "Requires a Crawlora API key.",
-        ),
+        "coverage_summary": coverage,
+        "java_description": java_description,
         "general_sdk_version": "1.50.0-sdk.1",
         "repository": "https://github.com/Crawlora-org/crawlora-" + platform,
         # Composer publishes from the multi-language platform repository.

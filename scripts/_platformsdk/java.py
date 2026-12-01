@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape
 
-from .utm import crawlora_url
+from .utm import crawlora_url, start_links
 
 
 _JAVA_EXAMPLE_CALLS = {
@@ -169,7 +169,19 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     values = {
         "platform": platform,
         "display_name": config["display_name"],
-        "java_description": base_description,
+        "java_description": escape(base_description),
+        "start_links": start_links("maven-central", platform, "java"),
+        "demo": (
+            "## Run the demo\n\n"
+            "Set `CRAWLORA_API_KEY` in your shell. From the repository root, run:\n\n"
+            "```sh\n"
+            "mvn -q -f java/examples/quickstart/pom.xml compile exec:java\n"
+            "```\n\n"
+            "The demo prints up to five results as rank, title, and URL. "
+            "For example, a row might look like `1  OpenAI  https://openai.com/`. "
+            "Results vary by query and locale.\n\n"
+            if platform == "bing" else ""
+        ),
         "seo_summary": public_api_summary(config),
         "endpoint_table": endpoint_table_from_spec(spec, platform),
         "package_name": package_name,
@@ -192,7 +204,10 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     values["default_base_url"] = "https://api.crawlora.net/api/v1"
     values["scm_url"] = config["repository"].removesuffix(".git")
     values["scm_browse_url"] = values["scm_url"].rstrip("/") + "/blob/main/java/README.md"
-    values["homepage_url"] = escape(crawlora_url(source="maven-central", platform=platform, surface="java", destination="homepage"))
+    homepage_path = "/platforms/bing" if platform == "bing" else "/"
+    values["homepage_url"] = escape(
+        crawlora_url(source="maven-central", platform=platform, surface="java", destination="homepage", path=homepage_path)
+    )
     values["organization_url"] = escape(crawlora_url(source="maven-central", platform=platform, surface="java", destination="organization-homepage"))
     values["repository_name"] = values["scm_url"].rstrip("/").rsplit("/", 1)[-1]
     values["test_operation_id"], test_params, test_method = _test_operation(model)
@@ -274,6 +289,12 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     test_dir.mkdir(parents=True, exist_ok=True)
     for filename in ("pom.xml", "README.md"):
         _write(package_dir / filename, template_dir / f"{filename}.tmpl", values)
+    if platform == "bing":
+        demo = package_dir / "examples" / "quickstart"
+        source = demo / "src" / "main" / "java"
+        source.mkdir(parents=True, exist_ok=True)
+        _write(demo / "pom.xml", template_dir / "quickstart-pom.xml.tmpl", values)
+        _write(source / "BingSearchDemo.java", template_dir / "BingSearchDemo.java.tmpl", values)
     for filename in ("Client.java", "Operation.java", "Param.java", "CrawloraException.java"):
         _write(source_dir / filename, template_dir / f"{filename}.tmpl", values)
     _write(test_dir / "ClientTest.java", template_dir / "ClientTest.java.tmpl", values)

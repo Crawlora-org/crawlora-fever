@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/fever",
   "version": "0.3.0",
-  "description": "Crawlora Fever API client with 8 endpoints for public event and experience discovery, cities, and venues",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Fever API. Access public event and experience discovery, cities, and venues.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=fever-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-fever/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "fever", "fever-api", "fever-scraper", "fever-data", "fever-cities", "fever-venues"],
