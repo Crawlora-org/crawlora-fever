@@ -7,6 +7,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from .utm import start_links
 from typing import Any
 
 
@@ -126,6 +128,9 @@ def _operation_catalog(operations: list[dict[str, Any]]) -> str:
 
 def public_api_summary(config: dict[str, Any]) -> str:
     """Return the curated endpoint-area phrase used by package landing pages."""
+    if coverage := config.get("coverage_summary"):
+        return str(coverage)
+    # Previously generated package configurations only carried Java prose.
     description = str(config.get("java_description") or "")
     marker = " API, with "
     if marker in description:
@@ -664,6 +669,16 @@ def _values(config: dict[str, Any], operations: list[dict[str, Any]]) -> dict[st
         "DOCS_URL": f"{repo}/blob/main/docs/usage.md",
         "JS_EXAMPLE_URL": f"{repo}/blob/main/examples/javascript.mjs",
         "PYTHON_EXAMPLE_URL": f"{repo}/blob/main/examples/python.py",
+        "PYTHON_HOWTO": (
+            "## Track a domain's Bing ranking\n\n"
+            f"The [CSV example]({repo}/blob/main/examples/bing_rank_csv.py) checks up to three pages at a fixed country and "
+            "language. It records the first matching rank, or leaves it blank if the domain is outside the "
+            "checked results. With the package installed and `CRAWLORA_API_KEY` set, run from the repository root:\n\n"
+            "```sh\n"
+            "python examples/bing_rank_csv.py 'open source web crawler' example.com > ranking.csv\n"
+            "```\n\n"
+            if platform == "bing" else ""
+        ),
         "VERSION": version,
         "CONTRACT_REVISION": str(config.get("contract_revision") or version),
         "OPERATION_COUNT": str(len(operations)),
@@ -764,6 +779,9 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
         "examples/python.py": "python-example.py.tmpl",
     }
     for output, template_name in template_map.items():
+        # Earlier public package snapshots manage Context7 separately.
+        if output == ".github/workflows/context7-refresh.yml" and not (template_root / template_name).is_file():
+            continue
         target = root / output
         target.parent.mkdir(parents=True, exist_ok=True)
         if template_name == "javascript-example.mjs.tmpl":
@@ -773,7 +791,19 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
         elif output == "CHANGELOG.md":
             content = _changelog(config, template_root / template_name, values)
         else:
-            content = _template(template_root / template_name, values)
+            surface = {
+                "README.md": ("github", "repository"),
+                "javascript/README.md": ("npm", "javascript"),
+                "python/README.md": ("pypi", "python"),
+            }.get(output)
+            template_values = values
+            if surface:
+                source, language = surface
+                template_values = {**values, "START_LINKS": start_links(source, platform, language)}
+            content = _template(template_root / template_name, template_values)
         if re.search(r"\{\{[A-Z][A-Z_]*\}\}", content):
             raise ValueError(f"unresolved documentation template value in {template_name}")
         target.write_text(content.rstrip() + "\n", encoding="utf-8")
+    if platform == "bing":
+        source = template_root / "bing_rank_csv.py.tmpl"
+        (root / "examples" / "bing_rank_csv.py").write_text(source.read_text(encoding="utf-8"), encoding="utf-8")

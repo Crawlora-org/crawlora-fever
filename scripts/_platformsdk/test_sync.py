@@ -247,6 +247,8 @@ class ContractSyncTests(unittest.TestCase):
             "/app/api-keys": "api-keys",
             "/docs": "api-docs",
             "/pricing": "pricing",
+            "/playground": "playground",
+            "/playground/bing-search": "playground",
         }
         for platform in PLATFORMS:
             with self.subTest(platform=platform), tempfile.TemporaryDirectory(prefix="platform-utm-") as temp:
@@ -256,7 +258,12 @@ class ContractSyncTests(unittest.TestCase):
                     readme = root / relative
                     self.assertTrue(readme.is_file(), f"missing {relative}")
                     links = re.findall(r"\]\((https://crawlora\.net[^)\s]*)\)", readme.read_text(encoding="utf-8"))
-                    self.assertTrue(links, f"no Crawlora website links in {relative}")
+                    self.assertTrue(
+                        {"/signup", "/app/api-keys", "/pricing",
+                         "/playground/bing-search" if platform == "bing" else "/playground"}
+                        <= {urlsplit(link).path for link in links},
+                        f"missing onboarding links in {relative}",
+                    )
                     for link in links:
                         parsed = urlsplit(link)
                         query = parse_qs(parsed.query, strict_parsing=True)
@@ -320,7 +327,7 @@ class ContractSyncTests(unittest.TestCase):
                     "Requires a Crawlora API key."
                 )
                 self.assertEqual(pom.findtext(f"{namespace}description"), expected_description)
-                assert_utm(pom.findtext(f"{namespace}url"), source="maven-central", platform=platform, surface="java", destination="homepage")
+                assert_utm(pom.findtext(f"{namespace}url"), source="maven-central", platform=platform, surface="java", destination="homepage", path="/platforms/bing" if platform == "bing" else "/")
                 assert_utm(pom.findtext(f"{namespace}developers/{namespace}developer/{namespace}organizationUrl"), source="maven-central", platform=platform, surface="java", destination="organization-homepage")
                 self.assertEqual(
                     pom.findtext(f"{namespace}scm/{namespace}url"),
@@ -330,7 +337,10 @@ class ContractSyncTests(unittest.TestCase):
                 for relative in ("composer.json", "php/composer.json"):
                     composer = json.loads((root / relative).read_text(encoding="utf-8"))
                     assert_utm(composer["homepage"], source="packagist", platform=platform, surface="php", destination="homepage")
-                    assert_utm(composer["support"]["docs"], source="packagist", platform=platform, surface="php", destination="api-docs", path="/docs")
+                    self.assertEqual(
+                        composer["support"]["docs"],
+                        f"https://github.com/Crawlora-org/crawlora-{platform}/blob/main/php/README.md",
+                    )
                     self.assertEqual(composer["support"]["source"], f"https://github.com/Crawlora-org/crawlora-{platform}")
 
                 cargo = (root / "rust/Cargo.toml").read_text(encoding="utf-8")

@@ -1,6 +1,6 @@
 {
   "name": "crawlora/fever",
-  "description": "Crawlora Fever API client with 8 endpoints for public event and experience discovery, cities, and venues",
+  "description": "PHP client for Crawlora's hosted Fever API. Access public event and experience discovery, cities, and venues.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -37,6 +37,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=fever-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-fever",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=fever-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-fever/blob/main/php/README.md"
   }
 }

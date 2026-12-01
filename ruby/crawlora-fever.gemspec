@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-fever"
   spec.version = Crawlora::Fever::VERSION
   spec.summary = "Fever API client for Crawlora (8 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Fever API. Covers public event and experience discovery, cities, and venues across 8 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted Fever API. Access public event and experience discovery, cities, and venues. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"
